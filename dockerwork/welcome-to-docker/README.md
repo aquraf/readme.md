@@ -21,7 +21,7 @@ docker images
 
 Контейнеров не осталось. Образы я не удалял (`docker image prune -a` пропустил, он в лабе необязательный).
 
-![Очистка Docker](img/prep_clean.png)
+![Очистка Docker](/welcome-to-docker/img/prep_clean.jpg)
 
 ## 2. Проверка порта 8088
 
@@ -31,7 +31,7 @@ docker images
 ss -tuln | grep :8088
 ```
 
-![Проверка порта](img/port_check.png)
+![Проверка порта](/welcome-to-docker/img/port_check.jpg)
 
 ## 3. Запуск контейнера
 
@@ -42,11 +42,11 @@ docker run -d -p 8088:80 --name welcome-to-docker docker/welcome-to-docker
 docker ps
 ```
 
-![Запуск контейнера](img/docker_run.png)
+![Запуск контейнера](/welcome-to-docker/img/docker_run.jpg)
 
 Открыл http://localhost:8088 в браузере, страница приветствия работает:
 
-![Страница в браузере](img/web_welcome.png)
+![Страница в браузере](/welcome-to-docker/img/web_welcome.jpg)
 
 ## 4. Работа внутри контейнера
 
@@ -63,9 +63,9 @@ uname -a
 cat /etc/os-release
 ```
 
-![uname](img/uname.png)
+![uname](/nginx/img/uname.png)
 
-![os-release](img/os_release.png)
+![os-release](/nginx/img/os_release.png)
 
 Диспетчер ресурсов `top`. Внутри контейнера работают только процессы Nginx (мастер и воркеры):
 
@@ -73,7 +73,7 @@ cat /etc/os-release
 top
 ```
 
-![top](img/top.png)
+![top](/welcome-to-docker/img/top.jpg)
 
 Обновил источники и установил приложения. `tree` в образе не было, поэтому поставил его вместе с `fastfetch`:
 
@@ -82,9 +82,9 @@ apk update && apk upgrade
 apk add fastfetch tree
 ```
 
-![apk update и upgrade](img/apk_update.png)
+![apk update и upgrade](/welcome-to-docker/img/apk_update.jpg)
 
-![apk add](img/apk_add.png)
+![apk add](/welcome-to-docker/img/apk_add.jpg)
 
 Структура каталогов (вывел только первый уровень, чтобы не было слишком длинно):
 
@@ -92,7 +92,7 @@ apk add fastfetch tree
 tree -L 1 /
 ```
 
-![tree](img/tree.png)
+![tree](/welcome-to-docker/img/tree.jpg)
 
 Запустил `fastfetch`:
 
@@ -100,7 +100,7 @@ tree -L 1 /
 fastfetch
 ```
 
-![fastfetch](img/fastfetch.png)
+![fastfetch](/welcome-to-docker/img/fastfetch.jpg)
 
 Выход из контейнера: `exit`.
 

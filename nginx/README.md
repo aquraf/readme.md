@@ -1,6 +1,6 @@
 # Лабораторная работа: готовый образ Nginx в Docker
 
-**Выполнил:** Михаил
+**Выполнил:** Сергей
 
 **Цель работы:** запустить веб-сервер Nginx из готового образа Docker Hub, научиться управлять контейнером и отредактировать стартовую страницу `index.html`.
 
@@ -14,7 +14,7 @@
 docker version
 ```
 
-![Версия Docker](img/docker_version.png)
+![Версия Docker](/dockerwork/nginx/img/docker_version.png)
 
 ## 2. Подготовка (чистый лист)
 
@@ -30,7 +30,7 @@ docker images
 
 После очистки контейнеров не осталось. Образы `hello-world` и `welcome-to-docker` не трогал, они учебные и нужны для других работ.
 
-![Очистка контейнеров](img/prep_clean.png)
+![Очистка контейнеров](/welcome-to-docker/img/prep_clean.jpg)
 
 ## 3. Получение образа Nginx и запуск контейнера
 
@@ -40,7 +40,7 @@ docker images
 docker search nginx
 ```
 
-![Поиск образа nginx](img/docker_search.png)
+![Поиск образа nginx](/dockerwork/nginx/img/docker_search.png)
 
 Запустил контейнер. `docker run` сам скачал образ, создал и запустил контейнер:
 
@@ -49,7 +49,7 @@ docker run -d --name my-nginx -p 80:80 nginx
 docker ps -a
 ```
 
-![Запуск контейнера](img/docker_run.png)
+![Запуск контейнера](/dockerwork/nginx/img/docker_run.png)
 
 Образ появился в списке:
 
@@ -57,7 +57,7 @@ docker ps -a
 docker images
 ```
 
-![Список образов](img/docker_images.png)
+![Список образов](/dockerwork/nginx/img/docker_images.png)
 
 Проверил, что Nginx отвечает. Первый способ, через `curl`:
 
@@ -65,11 +65,11 @@ docker images
 curl http://localhost/
 ```
 
-![curl](img/curl_nginx.png)
+![curl](/dockerwork/nginx/img/curl_nginx.png)
 
 Второй способ, в браузере по адресу http://localhost/:
 
-![Nginx в браузере](img/web_nginx.png)
+![Nginx в браузере](/dockerwork/nginx/img/web_nginx.png)
 
 ### Остановка, перезапуск и удаление
 
@@ -80,7 +80,7 @@ docker stop my-nginx
 docker rm my-nginx
 ```
 
-![Остановка, перезапуск, удаление](img/stop_restart.png)
+![Остановка, перезапуск, удаление](/dockerwork/nginx/img/stop_restart.png)
 
 ### Второй контейнер из того же образа
 
@@ -90,11 +90,11 @@ docker rm my-nginx
 docker run -d --name nginx-my -p 81:80 nginx
 ```
 
-![Второй контейнер](img/second_container.png)
+![Второй контейнер](/dockerwork/nginx/img/second_container.png)
 
 Страница второго контейнера по адресу http://localhost:81/:
 
-![Nginx на порту 81](img/web_nginx_81.png)
+![Nginx на порту 81](/dockerwork/nginx/img/web_nginx_81.png)
 
 Потом удалил второй контейнер и сам образ:
 
@@ -104,7 +104,7 @@ docker rm nginx-my
 docker rmi 6a3df739b631
 ```
 
-![Удаление образа](img/rm_image.png)
+![Удаление образа](/dockerwork/nginx/img/rm_image.png)
 
 ## 4. Повторный запуск
 
@@ -115,7 +115,7 @@ docker run -d --name my-nginx -p 80:80 nginx
 docker images
 ```
 
-![Образ после повторного запуска](img/images_again.png)
+![Образ после повторного запуска](/dockerwork/nginx/img/images_again.png)
 
 Состояние контейнера:
 
@@ -124,7 +124,7 @@ docker ps
 docker ps -a
 ```
 
-![Контейнер](img/container_ps.png)
+![Контейнер](/dockerwork/nginx/img/container_ps.png)
 
 ## 5. Управление контейнером
 
@@ -136,7 +136,7 @@ docker ps -a
 docker stats --no-stream
 ```
 
-![docker stats](img/stats.png)
+![docker stats](/dockerwork/nginx/img/stats.png)
 
 Лог контейнера (видны запуск воркеров и мои запросы к серверу):
 
@@ -144,7 +144,7 @@ docker stats --no-stream
 docker logs my-nginx
 ```
 
-![docker logs](img/logs.png)
+![docker logs](/dockerwork/nginx/img/logs.png)
 
 ### Работа внутри контейнера
 
@@ -161,9 +161,9 @@ uname -a
 cat /etc/os-release
 ```
 
-![uname](img/uname.png)
+![uname](/dockerwork/nginx/img/uname.png)
 
-![os-release](img/os_release.png)
+![os-release](/dockerwork/nginx/img/os_release.png)
 
 Установил несколько программ:
 
@@ -173,7 +173,7 @@ apt update && apt install -y fastfetch htop inxi cmatrix hollywood caca-utils mc
 
 Во время установки одна из программ спросила раскладку клавиатуры, я выбрал английскую (`1`):
 
-![Установка программ](img/apt_install.png)
+![Установка программ](/dockerwork/nginx/img/apt_install.png)
 
 `fastfetch` показывает сводку о системе:
 
@@ -181,7 +181,7 @@ apt update && apt install -y fastfetch htop inxi cmatrix hollywood caca-utils mc
 fastfetch
 ```
 
-![fastfetch](img/fastfetch.png)
+![fastfetch](/dockerwork/nginx/img/fastfetch.png)
 
 `htop` показывает процессы (видно мастер-процесс nginx и его воркеры):
 
@@ -189,7 +189,7 @@ fastfetch
 htop
 ```
 
-![htop](img/htop.png)
+![htop](/dockerwork/nginx/img/htop.png)
 
 `cmatrix`:
 
@@ -197,7 +197,7 @@ htop
 cmatrix
 ```
 
-![cmatrix](img/cmatrix.png)
+![cmatrix](/dockerwork/nginx/img/cmatrix.png)
 
 `cacafire`:
 
@@ -205,7 +205,7 @@ cmatrix
 cacafire
 ```
 
-![cacafire](img/cacafire.png)
+![cacafire](/dockerwork/nginx/img/cacafire.png)
 
 `hollywood` запускает сразу несколько окон в tmux (atop, bmon, логи и другое):
 
@@ -213,7 +213,7 @@ cacafire
 hollywood
 ```
 
-![hollywood](img/hollywood.png)
+![hollywood](/dockerwork/nginx/img/hollywood.png)
 
 ## 6. Редактирование страницы Nginx
 
@@ -239,21 +239,21 @@ hollywood
     </style>
 </head>
 <body>
-    <h1>Привет из контейнера index.html! 🐳</h1>
+    <h1>Привет из контейнера index.html! 🐱</h1>
     <p>Эта страница отдаётся веб-сервером Nginx из Docker-контейнера.</p>
     <p>Лабораторная работа по Docker: готовый образ Nginx.</p>
-    <p class="author">Выполнил: Михаил</p>
+    <p class="author">Выполнил: Сергей</p>
 </body>
 </html>
 ```
 
 Проверил, что файл внутри контейнера изменился:
 
-![index.html внутри контейнера](img/edit_index.png)
+![index.html внутри контейнера](/dockerwork/nginx/img/edit_index.png)
 
 Обновил страницу в браузере, изменения применились:
 
-![Изменённая страница](img/web_changed.png)
+![Изменённая страница](/dockerwork/nginx/img/web_changed.png)
 
 ## Вывод
 
