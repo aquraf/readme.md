@@ -2,9 +2,5 @@
 
 Навигация
 
-- [Основы редактирования текста](/Text.md)
-- [Markdown](/Markdown.md)
-- [Mermaid](/Mermaid.md)
-- [BashCLI](/Bash)
-- [BashScripting](/Linux/Bash/bashScripting.md)
-- [Git](/Git.md)
+- [Конспекты](/conspekt.md)
+- [Работы по докеру](/dockerwork/README.md)
