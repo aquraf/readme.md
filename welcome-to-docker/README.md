@@ -63,9 +63,9 @@ uname -a
 cat /etc/os-release
 ```
 
-![uname](img/uname.png)
+![uname](/dockerwork/nginx/img/uname.png)
 
-![os-release](img/os_release.png)
+![os-release](/dockerwork/nginx/img/os_release.png)
 
 Диспетчер ресурсов `top`. Внутри контейнера работают только процессы Nginx (мастер и воркеры):
 
