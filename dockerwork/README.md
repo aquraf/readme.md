@@ -1,2 +1,3 @@
 - [Работа Nginx в Docker](/nginx/README.md)
 - [Работа Welcome To Docker](/dockerwork/welcome-to-docker/README.md)
+- [Adminer в Docker](/adminer/README.md)
