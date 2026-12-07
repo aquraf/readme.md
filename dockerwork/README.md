@@ -1,3 +1,8 @@
 - [Работа Nginx в Docker](/nginx/README.md)
 - [Работа Welcome To Docker](/dockerwork/welcome-to-docker/README.md)
 - [Adminer в Docker](/adminer/README.md)
+- [Работа в Apache](/apache-static-site/README.md)
+- [Работа Alt Linux в Docker](/alt-in-docker/README.md)
+- [Работа Metasploitable2 в Docker](/metasploitable2/README.md)
+- [Работа PostgreSQL в Docker](/postgresql/README.md)
+- [Работа Redis в Docker](/redis/README.md)
