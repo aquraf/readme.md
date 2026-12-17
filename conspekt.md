@@ -1,6 +1,7 @@
 - [Основы редактирования текста](/Text.md)
 - [Markdown](/Markdown.md)
 - [Mermaid](/Mermaid.md)
-- [BashCLI](/Bash)
+- [BashCLI](/Bash.md)
 - [BashScripting](/Linux/Bash/bashScripting.md)
 - [Git](/Git.md)
+- [Docker](/docker.md)
